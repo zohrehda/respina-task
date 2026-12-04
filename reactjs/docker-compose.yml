@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    container_name: react_app
+    restart: unless-stopped
+    ports:
+      - "${VITE_PORT}:5173"
+    env_file:
+      - .env
+    networks:
+      - shared-network
+
+networks:
+  shared-network:
+      external: true  
+
+ 
