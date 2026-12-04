@@ -14,9 +14,19 @@ create_network() {
     fi
 }
 
+create_env() {
+    for project in django laravel; do
+        if [ ! -f "$ROOT_DIR/$project/.env" ]; then
+            echo "Creating $project/.env..."
+            cp "$ROOT_DIR/$project/.env.example" "$ROOT_DIR/$project/.env"
+        fi
+    done
+}
+
 # Start all projects
 start() {
     create_network
+    create_env
 
     echo "Starting Django..."
     docker compose -p django \
@@ -39,6 +49,7 @@ start() {
    	 up -d --build    
 
     echo "All projects started!"
+    echo "Click here: http://localhost:5173"
 }
 
 # Stop all projects
